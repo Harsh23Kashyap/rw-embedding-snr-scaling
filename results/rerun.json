@@ -1,0 +1,65 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv from uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, XDG_CACHE_HOME set to an empty directory; new output directory results/extension-rerun",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 XDG_CACHE_HOME=/tmp/study152-nocache python3 -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/run_extension.py run ./results/extension-rerun"
+ ],
+ "started": "2026-12-02T05:26:27+0530",
+ "finished": "2026-12-02T05:33:03+0530",
+ "exit_code": 0,
+ "compared": [
+  "graphs[].(regime,n,seed)",
+  "graphs[].mean_degree",
+  "graphs[].ergopmi",
+  "graphs[].sc",
+  "graphs[].ergopmi_printed",
+  "graphs[].sc_printed",
+  "elasticity.*.beta",
+  "elasticity.*.outcome",
+  "graphs_total",
+  "graphs_excluded_nonfinite"
+ ],
+ "excluded_fields": [
+  "graphs[].seconds",
+  "progress.jsonl seconds",
+  "receipts (timings, absolute paths)",
+  "elasticity.*.ci95 (same seed, follows the betas; not a protocol tolerance item)"
+ ],
+ "tolerances": {
+  "per_graph_1d_snr_relative": 1e-06,
+  "primary_beta_absolute": 0.0001,
+  "mean_degree": "exact"
+ },
+ "graphs_compared": 143,
+ "max_relative_difference": {
+  "ergopmi": 0.0,
+  "sc": 0.0,
+  "ergopmi_printed": 0.0,
+  "sc_printed": 0.0
+ },
+ "beta_absolute_difference": {
+  "log-ergopmi": 0.0,
+  "log-sc": 0.0,
+  "linear-ergopmi": 0.0,
+  "linear-sc": 0.0
+ },
+ "primary_rerun": {
+  "beta": 0.6254910057991065,
+  "ci95": [
+   0.5178312960687108,
+   0.7330669939741816
+  ],
+  "graphs": 78,
+  "sizes": [
+   100,
+   200,
+   400,
+   800,
+   1600,
+   3200
+  ],
+  "outcome": "supported"
+ },
+ "matched": true,
+ "differences": []
+}

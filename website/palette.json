@@ -1,0 +1,14 @@
+{"pairs": [
+ {"name": "light ink on sheet", "fg": "#1b2423", "bg": "#f3f5f4", "kind": "text"},
+ {"name": "light muted on sheet", "fg": "#45514f", "bg": "#f3f5f4", "kind": "text"},
+ {"name": "light accent on sheet", "fg": "#105858", "bg": "#f3f5f4", "kind": "text"},
+ {"name": "light SC trace on sheet", "fg": "#5f6467", "bg": "#f3f5f4", "kind": "ui"},
+ {"name": "light ink on panel", "fg": "#1b2423", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent on panel", "fg": "#105858", "bg": "#ffffff", "kind": "text"},
+ {"name": "dark ink on sheet", "fg": "#e3eae8", "bg": "#101616", "kind": "text"},
+ {"name": "dark muted on sheet", "fg": "#a9b6b3", "bg": "#101616", "kind": "text"},
+ {"name": "dark accent on sheet", "fg": "#6cc3ba", "bg": "#101616", "kind": "text"},
+ {"name": "dark SC trace on sheet", "fg": "#a3a8ab", "bg": "#101616", "kind": "ui"},
+ {"name": "dark ink on panel", "fg": "#e3eae8", "bg": "#182121", "kind": "text"},
+ {"name": "dark accent on panel", "fg": "#6cc3ba", "bg": "#182121", "kind": "text"}
+]}

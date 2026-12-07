@@ -1,0 +1,281 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 78 log-regime graphs (13 per size, n = 100 to 3200), the elasticity of GramErgoPMI 1D-SNR on observed mean degree is 0.625, 95% interval [0.518, 0.733].",
+   "display_values": [
+    "78",
+    "13",
+    "100",
+    "3200",
+    "1",
+    "0.625",
+    "95",
+    "0.518",
+    "0.733"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval misses the planned precision floor (half-width 0.108 against 0.10), so the result is inconclusive, leaning toward growth.",
+   "display_values": [
+    "0.108",
+    "0.10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "GramErgoPMI 1D-SNR rises from 78.6 at n = 100 to 109.8 at n = 3200 while observed mean degree rises from 25.0 to 44.4.",
+   "display_values": [
+    "78.6",
+    "100",
+    "109.8",
+    "3200",
+    "25.0",
+    "44.4",
+    "1"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Spectral clustering on the same 78 graphs has elasticity 0.388, 95% interval [0.259, 0.508].",
+   "display_values": [
+    "78",
+    "0.388",
+    "95",
+    "0.259",
+    "0.508"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "GramErgoPMI has the higher mean 1D-SNR in 5 of 6 log-regime cells; the exception is n = 100 (78.6 against 83.3).",
+   "display_values": [
+    "5",
+    "6",
+    "100",
+    "78.6",
+    "83.3",
+    "1"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "In the linear regime (65 graphs, n = 100 to 1600) the GramErgoPMI elasticity is 0.977, 95% interval [0.948, 1.002], inside the pre-set band [0.85, 1.15]; spectral clustering gives 0.961 [0.928, 0.993].",
+   "display_values": [
+    "65",
+    "100",
+    "1600",
+    "0.977",
+    "95",
+    "0.948",
+    "1.002",
+    "0.85",
+    "1.15",
+    "0.961",
+    "0.928",
+    "0.993",
+    "1"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The NumPy reimplementation matched Fig. 8 in 16 of 16 cells within 30% on a 40-graph development slice, largest gap 8%.",
+   "display_values": [
+    "8",
+    "16",
+    "30",
+    "40"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On the development slice over the paper's own range (n up to 1000, expected degree), the log-regime GramErgoPMI elasticity was 0.285.",
+   "display_values": [
+    "1000",
+    "0.285",
+    "1"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 18 of 18 checks and rejected 6 of 6 corrupted copies; a clean rerun reproduced 143 of 143 graphs bit-identically.",
+   "display_values": [
+    "18",
+    "6",
+    "143"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "VEC, ErgoVEC and NucGramErgoVEC were not reproduced, and a larger cohort to clear the precision floor is unrun.",
+   "display_values": []
+  },
+  {
+   "id": "C11",
+   "text": "Log-regime cell means over 13 graphs each (observed mean degree, mean 1D-SNR): n = 100: degree 25.0, GramErgoPMI 78.6, SC 83.3; n = 200: degree 28.9, GramErgoPMI 79.4, SC 76.1; n = 400: degree 32.8, GramErgoPMI 87.6, SC 81.3; n = 800: degree 36.5, GramErgoPMI 97.4, SC 89.4; n = 1600: degree 40.5, GramErgoPMI 100.9, SC 91.6; n = 3200: degree 44.4, GramErgoPMI 109.8, SC 99.6.",
+   "display_values": [
+    "13",
+    "100",
+    "25.0",
+    "78.6",
+    "83.3",
+    "200",
+    "28.9",
+    "79.4",
+    "76.1",
+    "400",
+    "32.8",
+    "87.6",
+    "81.3",
+    "800",
+    "36.5",
+    "97.4",
+    "89.4",
+    "1600",
+    "40.5",
+    "100.9",
+    "91.6",
+    "3200",
+    "44.4",
+    "109.8",
+    "99.6",
+    "1"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Linear-regime cell means over 13 graphs each (observed mean degree, mean 1D-SNR): n = 100: degree 32.5, GramErgoPMI 253.0, SC 343.1; n = 200: degree 65.5, GramErgoPMI 469.0, SC 609.0; n = 400: degree 131.6, GramErgoPMI 934.0, SC 1191.5; n = 800: degree 263.2, GramErgoPMI 1895.2, SC 2406.9; n = 1600: degree 527.4, GramErgoPMI 3733.1, SC 4815.2. Spectral clustering has the higher mean in 5 of 5 linear cells.",
+   "display_values": [
+    "13",
+    "100",
+    "32.5",
+    "253.0",
+    "343.1",
+    "200",
+    "65.5",
+    "469.0",
+    "609.0",
+    "400",
+    "131.6",
+    "934.0",
+    "1191.5",
+    "800",
+    "263.2",
+    "1895.2",
+    "2406.9",
+    "1600",
+    "527.4",
+    "3733.1",
+    "4815.2",
+    "5",
+    "1"
+   ]
+  }
+ ],
+ "cells": {
+  "log-100": {
+   "graphs": 13,
+   "mean_degree": 25.0,
+   "ergopmi": 78.6,
+   "sc": 83.3
+  },
+  "log-200": {
+   "graphs": 13,
+   "mean_degree": 28.9,
+   "ergopmi": 79.4,
+   "sc": 76.1
+  },
+  "log-400": {
+   "graphs": 13,
+   "mean_degree": 32.8,
+   "ergopmi": 87.6,
+   "sc": 81.3
+  },
+  "log-800": {
+   "graphs": 13,
+   "mean_degree": 36.5,
+   "ergopmi": 97.4,
+   "sc": 89.4
+  },
+  "log-1600": {
+   "graphs": 13,
+   "mean_degree": 40.5,
+   "ergopmi": 100.9,
+   "sc": 91.6
+  },
+  "log-3200": {
+   "graphs": 13,
+   "mean_degree": 44.4,
+   "ergopmi": 109.8,
+   "sc": 99.6
+  },
+  "linear-100": {
+   "graphs": 13,
+   "mean_degree": 32.5,
+   "ergopmi": 253.0,
+   "sc": 343.1
+  },
+  "linear-200": {
+   "graphs": 13,
+   "mean_degree": 65.5,
+   "ergopmi": 469.0,
+   "sc": 609.0
+  },
+  "linear-400": {
+   "graphs": 13,
+   "mean_degree": 131.6,
+   "ergopmi": 934.0,
+   "sc": 1191.5
+  },
+  "linear-800": {
+   "graphs": 13,
+   "mean_degree": 263.2,
+   "ergopmi": 1895.2,
+   "sc": 2406.9
+  },
+  "linear-1600": {
+   "graphs": 13,
+   "mean_degree": 527.4,
+   "ergopmi": 3733.1,
+   "sc": 4815.2
+  }
+ },
+ "elasticity": {
+  "log-ergopmi": {
+   "beta": 0.625,
+   "ci95": [
+    0.518,
+    0.733
+   ],
+   "graphs": 78
+  },
+  "log-sc": {
+   "beta": 0.388,
+   "ci95": [
+    0.259,
+    0.508
+   ],
+   "graphs": 78
+  },
+  "linear-ergopmi": {
+   "beta": 0.977,
+   "ci95": [
+    0.948,
+    1.002
+   ],
+   "graphs": 65
+  },
+  "linear-sc": {
+   "beta": 0.961,
+   "ci95": [
+    0.928,
+    0.993
+   ],
+   "graphs": 65
+  }
+ },
+ "data_sha256": "400f11ede1e4ad14b8f999a33962b320c16606a4f5917aa5f48424b676033c3e"
+}

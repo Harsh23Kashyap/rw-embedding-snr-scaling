@@ -1,0 +1,5 @@
+corrected count, unit form: cells within 30% = 16 of 16
+log ergopmi dev beta 0.285 dev 95% half-width 0.238 resid sd of ln SNR 0.087 projected half-width by graphs per size {5: np.float64(0.158), 8: np.float64(0.125), 12: np.float64(0.102), 20: np.float64(0.079)}
+log sc dev beta 0.001 dev 95% half-width 0.299 resid sd of ln SNR 0.109 projected half-width by graphs per size {5: np.float64(0.199), 8: np.float64(0.157), 12: np.float64(0.128), 20: np.float64(0.099)}
+linear ergopmi dev beta 0.997 dev 95% half-width 0.030 resid sd of ln SNR 0.060 projected half-width by graphs per size {5: np.float64(0.024), 8: np.float64(0.019), 12: np.float64(0.015), 20: np.float64(0.012)}
+linear sc dev beta 0.992 dev 95% half-width 0.042 resid sd of ln SNR 0.084 projected half-width by graphs per size {5: np.float64(0.034), 8: np.float64(0.027), 12: np.float64(0.022), 20: np.float64(0.017)}

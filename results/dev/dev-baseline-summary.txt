@@ -1,0 +1,20 @@
+form unit
+linear 100 ErgoPMI 233.8 sd 16.7 SC 307.9 sd 46.1 sec/graph 0.00
+linear 200 ErgoPMI 476.8 sd 34.4 SC 610.2 sd 38.6 sec/graph 0.01
+linear 500 ErgoPMI 1194.6 sd 82.1 SC 1535.4 sd 102.1 sec/graph 0.05
+linear 1000 ErgoPMI 2356.1 sd 73.4 SC 3038.0 sd 94.7 sec/graph 0.23
+log 100 ErgoPMI 80.0 sd 9.0 SC 83.9 sd 14.5 sec/graph 0.00
+log 200 ErgoPMI 84.7 sd 8.0 SC 81.4 sd 7.7 sec/graph 0.01
+log 500 ErgoPMI 84.0 sd 7.5 SC 79.1 sd 8.7 sec/graph 0.05
+log 1000 ErgoPMI 92.0 sd 4.2 SC 84.4 sd 4.4 sec/graph 0.24
+linear sum abs log ratio 0.24 cells within 30% 8 of 16
+form _printed
+linear 100 ErgoPMI 117.3 sd 13.9 SC 78.0 sd 11.5 sec/graph 0.00
+linear 200 ErgoPMI 242.6 sd 18.5 SC 153.5 sd 9.6 sec/graph 0.01
+linear 500 ErgoPMI 615.2 sd 36.1 SC 384.8 sd 25.5 sec/graph 0.05
+linear 1000 ErgoPMI 1214.7 sd 37.5 SC 760.5 sd 23.7 sec/graph 0.23
+log 100 ErgoPMI 85.1 sd 13.8 SC 21.9 sd 3.6 sec/graph 0.00
+log 200 ErgoPMI 94.8 sd 7.6 SC 21.3 sd 1.9 sec/graph 0.01
+log 500 ErgoPMI 103.2 sd 7.0 SC 20.8 sd 2.2 sec/graph 0.05
+log 1000 ErgoPMI 118.6 sd 5.4 SC 22.1 sd 1.1 sec/graph 0.24
+linear sum abs log ratio 8.06 cells within 30% 4 of 16

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Random walk embeddings in sparse block models: a reproduction and a wider size range</title>
+  <meta name="description" content="A reimplementation of the GramErgoPMI separation experiment from Lin, Sussman and Ishwar, its extension to larger graphs, and a cell inspector for every measured case.">
+  <script type="module" crossorigin src="/rw-embedding-snr-scaling/assets/main-DXYAnRdT.js"></script>
+  <link rel="stylesheet" crossorigin href="/rw-embedding-snr-scaling/assets/main-Zbow8_Zz.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Random walk node embeddings on two-community block models</p>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="q">
+      <h1 id="q">How well do random walk embeddings separate two communities as graphs grow?</h1>
+      <div class="intro-grid">
+        <div class="lede">
+          <p>Lin, Sussman and Ishwar replace the random sampling inside DeepWalk-style embeddings with its ergodic limit, a closed form, and measure how far apart the two communities land with a one-dimensional signal-to-noise ratio (1D-SNR). In their Fig. 8 the separation grows with graph size when edge probabilities are fixed (linear regime) and stays relatively steady when they shrink like ln(n)/n (logarithmic regime), over four sizes up to n = 1000.</p>
+          <p><strong>Reproduction:</strong> our NumPy reimplementation matched Fig. 8 in 16 of 16 cells within 30% on a 40-graph development slice; the largest gap was 8%.</p>
+          <p><strong>Check on the measure:</strong> in the linear regime, over 65 fresh graphs (n = 100 to 1600), 1D-SNR tracks mean degree almost one for one: elasticity 0.977, 95% interval [0.948, 1.002], inside the band [0.85, 1.15] we set before running.</p>
+          <p><a class="action" href="#inspector">Open the cell inspector</a></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-h">
+          <h2 id="saved-h">Saved example: log regime, n = 800, 13 graphs</h2>
+          <dl class="pair-list readout">
+            <dt>Observed mean degree</dt><dd>36.5</dd>
+            <dt>GramErgoPMI mean 1D-SNR</dt><dd>97.4</dd>
+            <dt>Spectral clustering mean 1D-SNR</dt><dd>89.4</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="bench">
+      <div class="column-text">
+        <section aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper</h2>
+          <h3>What it set out to do</h3>
+          <p>Random walk embeddings such as DeepWalk and node2vec are trained on sampled walks, so their output is random and hard to analyse. The paper asks what these embeddings converge to when the walk is long, shows the limit has a closed form, and studies the geometry of the resulting points on graphs with planted communities.</p>
+          <h3>Its method in plain terms</h3>
+          <p>Count how often a walk links node i to node j within a window, take the long-walk limit of those counts, and turn them into a pointwise mutual information (PMI) matrix. GramErgoPMI keeps the two largest eigenvalue directions of that matrix, so every node becomes a point in the plane. The paper compares it with spectral clustering on the degree-normalised adjacency matrix. To score separation, project every embedded node onto the line through the two community centroids and divide the squared gap between the centroids by the average of the two communities' variances along that line.</p>
+          <h3>Fig. 8 reproduction (development slice, 40 graphs, n up to 1000)</h3>
+          <p>No code was released, so both methods were written from the paper's equations. On a development slice the reimplementation matched 16 of 16 Fig. 8 cells within 30%, largest gap 8%. Values from the figure were read off the plot, so the match is to plot precision. Two settings the paper does not state were fixed on that slice: keep the two largest eigenvalues clipped at zero, and project onto the unit vector between centroids.</p>
+        </section>
+
+        <section aria-labelledby="study-h">
+          <h2 id="study-h">Our study</h2>
+          <h3>Log regime over a wider size range (n = 100 to 3200, observed degree)</h3>
+          <p>We asked whether the log-regime separation stays steady once the size range widens. Over 78 log-regime graphs (13 per size, n = 100 to 3200), the elasticity of GramErgoPMI 1D-SNR on observed mean degree is 0.625, 95% interval [0.518, 0.733]. Cell means rise from 78.6 at n = 100 to 109.8 at n = 3200 while mean degree rises from 25.0 to 44.4.</p>
+          <p>The setup differs from the paper's: six sizes up to n = 3200 instead of four up to n = 1000, and the fit uses observed rather than expected degree. Over the paper's own range, with expected degree, our development slice gave an elasticity of 0.285, closer to steady.</p>
+          <p>The interval half-width is 0.108 against the 0.10 we planned, so the result is inconclusive, leaning toward growth.</p>
+          <h3>Spectral clustering on the same 78 log-regime graphs</h3>
+          <p>Elasticity 0.388, 95% interval [0.259, 0.508]. GramErgoPMI has the higher mean 1D-SNR in 5 of 6 log-regime cells; the exception is n = 100 (78.6 against 83.3).</p>
+          <h3>Linear regime check (65 graphs, n = 100 to 1600)</h3>
+          <p>GramErgoPMI elasticity 0.977 [0.948, 1.002]; spectral clustering 0.961 [0.928, 0.993]. In this regime spectral clustering has the higher mean in 5 of 5 cells.</p>
+        </section>
+      </div>
+
+      <section id="inspector" class="instrument" aria-labelledby="app-h" tabindex="-1">
+        <h2 id="app-h">Cell inspector: every measured cell, 13 graphs each</h2>
+        <p class="muted">Pick a cell, read its evidence, compare it with a second cell and save the pair as a file with its provenance.</p>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved results could not be loaded. Check the connection and try again.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="app" hidden></div>
+      </section>
+    </div>
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">Details</h2>
+      <details>
+        <summary>Methods</summary>
+        <p>Graphs are two balanced communities drawn from a stochastic block model. Linear regime: fixed within and between probabilities. Logarithmic regime: both shrink like ln(n)/n. Each graph gets a GramErgoPMI embedding and a spectral clustering embedding, each scored by 1D-SNR. The elasticity is the slope of ln 1D-SNR on ln observed mean degree, with a bootstrap 95% interval. The protocol, code and lock file were sealed before the fresh-seed run.</p>
+      </details>
+      <details>
+        <summary>Limits</summary>
+        <ul>
+          <li>The log-regime interval misses the planned precision floor (half-width 0.108 against 0.10); 13 graphs per size is small.</li>
+          <li>The fresh-seed log elasticity (0.625) is about twice the development estimate (0.285). The fits differ in degree measure and size range; which one drives the gap was not tested.</li>
+          <li>Fig. 8 values were read off the plot. The paper does not say how many graphs sit behind each point.</li>
+          <li>Only GramErgoPMI and spectral clustering were run, on two balanced communities.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Evidence</summary>
+        <p>An independent validator passed 18 of 18 checks and rejected 6 of 6 corrupted copies of the outputs. A clean rerun in the same locked environment reproduced 143 of 143 graphs bit-identically. Every number on this page comes from the package's claims file, and the data file behind the inspector is checked field by field against the run summary at build time.</p>
+      </details>
+      <details>
+        <summary>Not run</summary>
+        <p>VEC, ErgoVEC and NucGramErgoVEC were not reproduced, and a larger cohort to clear the precision floor is unrun.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Christy Lin, Daniel Sussman, Prakash Ishwar, "Ergodic Limits, Relaxations, and Geometric Properties of Random Walk Node Embeddings", IEEE Transactions on Network Science and Engineering. <a href="https://arxiv.org/abs/2109.04526">arXiv preprint</a> (arXiv non-exclusive distribution license).</li>
+          <li>Graphs are synthetic, generated from the parameters the paper states; no dataset license applies.</li>
+          <li>Design review used the unslop sign list by Damir Sokolovsky (CC BY 4.0).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Ergodic Limits, Relaxations, and Geometric Properties of Random Walk Node Embeddings" by Lin, Sussman and Ishwar; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/rw-embedding-snr-scaling">Source and supplied research evidence</a></p></body>
+</html>

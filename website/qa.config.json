@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["rw-snr-inspector"],
+  "steps": [
+    {"name": "choose linear regime", "actions": [{"click": "[data-regime=linear]"}], "expect": [{"text": ["#result h3", "linear regime, n = 800"]}]},
+    {"name": "choose size 1600", "actions": [{"select": ["#size", "1600"]}], "expect": [{"text": ["#result", "527.4"]}]},
+    {"name": "compare with log 3200", "actions": [{"select": ["#compare", "log-3200"]}], "expect": [{"text": ["#comparison", "109.8"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

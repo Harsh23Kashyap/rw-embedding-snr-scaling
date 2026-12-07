@@ -1,0 +1,11 @@
+{"cell": "log-100", "returncode": 0, "seconds": 0.661}
+{"cell": "log-200", "returncode": 0, "seconds": 0.642}
+{"cell": "log-400", "returncode": 0, "seconds": 0.855}
+{"cell": "log-800", "returncode": 0, "seconds": 2.04}
+{"cell": "log-1600", "returncode": 0, "seconds": 10.253}
+{"cell": "log-3200", "returncode": 0, "seconds": 89.907}
+{"cell": "linear-100", "returncode": 0, "seconds": 0.683}
+{"cell": "linear-200", "returncode": 0, "seconds": 0.674}
+{"cell": "linear-400", "returncode": 0, "seconds": 0.931}
+{"cell": "linear-800", "returncode": 0, "seconds": 2.052}
+{"cell": "linear-1600", "returncode": 0, "seconds": 10.629}

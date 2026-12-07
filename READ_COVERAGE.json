@@ -1,0 +1,114 @@
+{
+ "paper": {
+  "title": "Ergodic Limits, Relaxations, and Geometric Properties of Random Walk Node Embeddings",
+  "version": "arXiv 2109.04526v1 (published version DOI 10.1109/tnse.2022.3208520 not read)",
+  "url": "https://arxiv.org/abs/2109.04526v1",
+  "pdf_sha256": "06605f5f961098fef166c7561ac5ed4f4e1f7af377d0627c219360798b6a9d61"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2.3 Stochastic Block Model",
+  "3 Analytical framework and results (3.1 Ergodic limits, 3.2 Walk-distance weighting, 3.3 Reparameterized relaxations, 3.4 Embeddings of expected SBM graphs)",
+  "4 Experimental setup",
+  "5 Node embedding geometry of SBM graphs (5.1, 5.2)",
+  "6 Concluding remarks"
+ ],
+ "sections_skimmed": [
+  "2.1 and 2.2 Related work and VEC background",
+  "Appendix A proofs",
+  "Appendix B neural network implementation",
+  "References"
+ ],
+ "pages_total": 25,
+ "pages_read": 11,
+ "pages_skimmed": 14,
+ "pages_read_list": [
+  1,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "pages_skimmed_list": [
+  2,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25
+ ],
+ "figures_total": 10,
+ "figures_inspected": [
+  "Fig. 8(a) 1D-SNR versus n, linear regime (rendered as image from src/Figures/3_Asymptotical/Quantitative_Comparison/linear_snr_var_decision.pdf)",
+  "Fig. 8(b) 1D-SNR versus n, logarithmic regime (rendered as image from log_snr_var_decision.pdf)",
+  "Fig. 6 and Fig. 7 captions and text (95% Gaussian contours, linear and logarithmic regimes); images not rendered"
+ ],
+ "code": {
+  "repo": "none released (no code link in the arXiv page or source)",
+  "commit": "",
+  "license": "none",
+  "files_read": [
+   {
+    "path": "arXiv source intro.tex",
+    "lines": 37
+   },
+   {
+    "path": "arXiv source algs_theory.tex",
+    "lines": 465
+   },
+   {
+    "path": "arXiv source Exp_setup.tex",
+    "lines": 109
+   },
+   {
+    "path": "arXiv source Exp_sbm.tex",
+    "lines": 233
+   },
+   {
+    "path": "arXiv source conclusion.tex",
+    "lines": 20
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "VEC and ErgoVEC (Keras SGD)",
+   "reason": "training-based, tuning-sensitive per the paper's conclusion; not on the reproduced path"
+  },
+  {
+   "path": "NucGramErgoVEC (Hazan's algorithm)",
+   "reason": "slow iterative solver per the paper; not on the reproduced path"
+  },
+  {
+   "path": "Fig. 3 VEC versus ErgoVEC convergence",
+   "reason": "needs VEC training"
+  },
+  {
+   "path": "Figs. 4 and 5 nuclear norm sweep",
+   "reason": "needs NucGramErgoVEC"
+  }
+ ],
+ "open_questions": [
+  "Fig. 8 does not state how many graph realizations its means and error bars use (Fig. 3 uses 5).",
+  "The exact rank-2 PSD projection of the GramErgoPMI solution is described as an l2 projection; whether the paper keeps the top 2 positive eigenvalues, and whether the diagonal of X* is kept, is not stated in the main text.",
+  "Section 4.3 says embeddings are expressed in SVD coordinates and Procrustes aligned; 1D-SNR is invariant to rotation, so alignment should not change Fig. 8, but this is not stated.",
+  "Rank wording differs: the abstract says the solution Grammian has rank 1 for a nuclear norm relaxation, the introduction says rank at most 2, the conclusion says rank 1 or rank 2.",
+  "The text calls the logarithmic-regime 1D-SNR 'relatively steady', while Fig. 8(b) as read shows ErgoPMI rising from about 79 at n = 100 to about 96 at n = 1000."
+ ]
+}

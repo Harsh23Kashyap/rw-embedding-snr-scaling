@@ -1,0 +1,221 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-rerun/graphs.jsonl": "d7fe2f23bc6b6ad4cf04f132ae2a7d016bd7b69b1801ed50bb50c593ee3852b5",
+  "results/extension-rerun/summary.json": "0f2840527ab87db7ff13948698e5fb5fcf8c991264d61838ea13f62b2fe00dfe",
+  "results/extension-rerun/progress.jsonl": "b55b799aa9f870323284a3f1dade72c23464384aefc33f01b397b45103e27611",
+  "results/extension-rerun/receipts/log-100.json.gz": "6162acf0212a01248f0f8b285cbc0a2f45a80ab4d71863e95b2a52c69b4fd6b9",
+  "results/extension-rerun/receipts/log-200.json.gz": "eeed28b1886453e843359794ccda1f8e2ca189d61d79cede2b0e00bfba87c1a6",
+  "results/extension-rerun/receipts/log-400.json.gz": "2f26e0a26079b9a20828a242f0f3ed95d072b2019bc3143735a801bc5da9fe9c",
+  "results/extension-rerun/receipts/log-800.json.gz": "6c53decf6ad5c62ae323cc47fa17b41c27af8cce470a9469f44383b0159172bd",
+  "results/extension-rerun/receipts/log-1600.json.gz": "7f3d3eefc92434de98ddf0fef2790356a6cc3d6200a888bd13f2c6215ffe42aa",
+  "results/extension-rerun/receipts/log-3200.json.gz": "7274289ce9c0649116022ece80a9e7f6ac79c1bb5dae5aa04af09df51fe641d3",
+  "results/extension-rerun/receipts/linear-100.json.gz": "5fa9376773661eb75f890ee7fa43acd87012b6e80b4e34d3f8d8452071cd085c",
+  "results/extension-rerun/receipts/linear-200.json.gz": "db71054e034b2fcb895359c0374f9e2187d90efdaf541724c00b614cce9cef97",
+  "results/extension-rerun/receipts/linear-400.json.gz": "9fcabc703032fa0e6e94cc747a48d43a2ce039de60c8d1f90589f7440f625d2c",
+  "results/extension-rerun/receipts/linear-800.json.gz": "b9958a2b4eaee4c1218379e03aefec96df4bc3393af1704543d0108475481935",
+  "results/extension-rerun/receipts/linear-1600.json.gz": "1df20001dd9b626494c3154cc4d2dc4a1c1fc09e5f844ef145fafb0974ee41f8",
+  "PROTOCOL.md": "a3e096c8ebc75312a54502dff637eb5168ee0f1612d87c0df7e974bd7e048f94"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "graph count is 143",
+   "ok": true,
+   "detail": "143 rows"
+  },
+  {
+   "name": "membership equals sealed cohort",
+   "ok": true,
+   "detail": "missing 0, extra 0, duplicates 0"
+  },
+  {
+   "name": "row order follows the protocol cell and seed order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no development seed in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary graphs_total",
+   "ok": true,
+   "detail": "143"
+  },
+  {
+   "name": "non-finite exclusions match",
+   "ok": true,
+   "detail": "0 non-finite"
+  },
+  {
+   "name": "n * mean_degree is an even integer for every graph",
+   "ok": true,
+   "detail": "0 of 143 fail"
+  },
+  {
+   "name": "log-regime observed degree within 6 SD of (n/2-1)p + (n/2)q",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "per-cell graphs, mean degree, mean and SD recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ErgoPMI above SC in log cells (reported 5 of 6)",
+   "ok": true,
+   "detail": "5 of 6"
+  },
+  {
+   "name": "elasticity log-ergopmi",
+   "ok": true,
+   "detail": "reported 0.6254910057991065 [0.5178312960687108, 0.7330669939741816], recomputed 0.625491005799107 [0.5178312960687108, 0.7330669939741806]"
+  },
+  {
+   "name": "elasticity log-sc",
+   "ok": true,
+   "detail": "reported 0.38757160783176264 [0.25869888924746764, 0.5078262223324185], recomputed 0.38757160783176253 [0.25869888924746776, 0.5078262223324183]"
+  },
+  {
+   "name": "elasticity linear-ergopmi",
+   "ok": true,
+   "detail": "reported 0.9768457157562204 [0.9480832683029425, 1.0021750006543506], recomputed 0.9768457157562206 [0.9480832683029429, 1.0021750006543506]"
+  },
+  {
+   "name": "elasticity linear-sc",
+   "ok": true,
+   "detail": "reported 0.9613051930171806 [0.9284555696743528, 0.9930482317040946], recomputed 0.9613051930171804 [0.9284555696743528, 0.9930482317040947]"
+  },
+  {
+   "name": "primary equals log-ergopmi",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism check: linear GramErgoPMI beta in [0.85, 1.15]",
+   "ok": true,
+   "detail": "0.9768457157562206"
+  },
+  {
+   "name": "progress lists 11 cells, all exit 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipts: one per cell, command matches, exit 0",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two graphs",
+   "rejected": true,
+   "failed_checks": [
+    "row order follows the protocol cell and seed order"
+   ]
+  },
+  {
+   "name": "change one 1D-SNR score by 5%",
+   "rejected": true,
+   "failed_checks": [
+    "per-cell graphs, mean degree, mean and SD recomputed",
+    "elasticity log-ergopmi"
+   ]
+  },
+  {
+   "name": "membership change: seed swapped to a dev seed",
+   "rejected": true,
+   "failed_checks": [
+    "membership equals sealed cohort",
+    "row order follows the protocol cell and seed order",
+    "no development seed in cohort"
+   ]
+  },
+  {
+   "name": "membership change: drop one graph",
+   "rejected": true,
+   "failed_checks": [
+    "graph count is 143",
+    "membership equals sealed cohort",
+    "row order follows the protocol cell and seed order",
+    "summary graphs_total",
+    "per-cell graphs, mean degree, mean and SD recomputed",
+    "elasticity linear-ergopmi",
+    "elasticity linear-sc"
+   ]
+  },
+  {
+   "name": "label flip: regime log to linear",
+   "rejected": true,
+   "failed_checks": [
+    "membership equals sealed cohort",
+    "row order follows the protocol cell and seed order",
+    "per-cell graphs, mean degree, mean and SD recomputed",
+    "elasticity log-ergopmi",
+    "elasticity log-sc",
+    "elasticity linear-ergopmi",
+    "elasticity linear-sc"
+   ]
+  },
+  {
+   "name": "label flip: swap ErgoPMI and SC scores",
+   "rejected": true,
+   "failed_checks": [
+    "per-cell graphs, mean degree, mean and SD recomputed",
+    "elasticity log-ergopmi",
+    "elasticity log-sc"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.625491005799107,
+  "primary_ci95": [
+   0.5178312960687108,
+   0.7330669939741806
+  ],
+  "primary_outcome": "supported",
+  "elasticity": {
+   "log-ergopmi": {
+    "beta": 0.625491005799107,
+    "ci95": [
+     0.5178312960687108,
+     0.7330669939741806
+    ],
+    "graphs": 78
+   },
+   "log-sc": {
+    "beta": 0.38757160783176253,
+    "ci95": [
+     0.25869888924746776,
+     0.5078262223324183
+    ],
+    "graphs": 78
+   },
+   "linear-ergopmi": {
+    "beta": 0.9768457157562206,
+    "ci95": [
+     0.9480832683029429,
+     1.0021750006543506
+    ],
+    "graphs": 65
+   },
+   "linear-sc": {
+    "beta": 0.9613051930171804,
+    "ci95": [
+     0.9284555696743528,
+     0.9930482317040947
+    ],
+    "graphs": 65
+   }
+  }
+ },
+ "tolerances": {
+  "point_estimates_and_cell_stats": 1e-09,
+  "bootstrap_bounds_abs": 0.02
+ },
+ "not_checked": "1D-SNR values were not recomputed from regenerated graphs here; the clean rerun (results/rerun.json) covers that"
+}

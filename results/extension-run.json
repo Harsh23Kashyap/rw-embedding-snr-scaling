@@ -1,0 +1,25 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py run",
+ "started": "2026-12-02T05:10:29+0530",
+ "finished": "2026-12-02T05:25:12+0530",
+ "timing_note": "started and finished bracket the whole prt heavy call, including the wait for the heavy lock held by other jobs; per-cell compute seconds are in results/extension/progress.jsonl (sum 119.3 s)",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/graphs.jsonl",
+  "results/extension/progress.jsonl",
+  "results/extension/summary.json",
+  "results/extension/receipts/log-100.json.gz",
+  "results/extension/receipts/log-200.json.gz",
+  "results/extension/receipts/log-400.json.gz",
+  "results/extension/receipts/log-800.json.gz",
+  "results/extension/receipts/log-1600.json.gz",
+  "results/extension/receipts/log-3200.json.gz",
+  "results/extension/receipts/linear-100.json.gz",
+  "results/extension/receipts/linear-200.json.gz",
+  "results/extension/receipts/linear-400.json.gz",
+  "results/extension/receipts/linear-800.json.gz",
+  "results/extension/receipts/linear-1600.json.gz"
+ ],
+ "receipts": 11
+}
