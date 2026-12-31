@@ -6,20 +6,25 @@
   <meta name="color-scheme" content="light dark">
   <title>Random walk embeddings in sparse block models: a reproduction and a wider size range</title>
   <meta name="description" content="A reimplementation of the GramErgoPMI separation experiment from Lin, Sussman and Ishwar, its extension to larger graphs, and a cell inspector for every measured case.">
+<style>
+@media (max-width: 500px) {
+  main select { overflow: clip; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <p class="kicker">Random walk node embeddings on two-community block models</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="intro" aria-labelledby="q">
       <h1 id="q">Do random walk embeddings separate communities more clearly in larger graphs?</h1>
       <div class="intro-grid">
         <div class="lede">
           <p>Lin, Sussman and Ishwar replace the random sampling inside DeepWalk-style embeddings with its ergodic limit, a closed form, and measure how far apart the two communities land with a one-dimensional signal-to-noise ratio (1D-SNR). In their Fig. 8 the separation grows with graph size when edge probabilities are fixed (linear regime) and stays relatively steady when they shrink like ln(n)/n (logarithmic regime), over four sizes up to n = 1000.</p>
           <p><strong>Reproduction:</strong> our NumPy reimplementation matched Fig. 8 in 16 of 16 cells within 30% on a 40-graph development slice; the largest gap was 8%.</p>
-          <p><strong>Check on the measure:</strong> in the linear regime, over 65 fresh graphs (n = 100 to 1600), 1D-SNR tracks mean degree almost one for one: elasticity 0.977, 95% interval [0.948, 1.002], inside the band [0.85, 1.15] we set before running.</p>
+          <p><strong>How the measure changes with mean degree:</strong> in the linear regime, over 65 fresh graphs (n = 100 to 1600), 1D-SNR tracks mean degree almost one for one: elasticity 0.977, 95% interval [0.948, 1.002], inside the band [0.85, 1.15] we set before running.</p>
           <p><a class="action" href="#inspector">Open the cell inspector</a></p>
         </div>
         <aside class="saved" aria-labelledby="saved-h">
