@@ -2,6 +2,9 @@
 
 An independent reproduction and extension of one figure from Lin, Sussman and Ishwar, "Ergodic Limits, Relaxations, and Geometric Properties of Random Walk Node Embeddings" (arXiv 2109.04526v1; IEEE Transactions on Network Science and Engineering, 2022), with a small website for exploring the results.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/rw-embedding-snr-scaling/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/rw-embedding-snr-scaling)
+
 ## Question
 
 The paper's Fig. 8 plots 1D-SNR against graph size n for GramErgoPMI and spectral clustering on two-community stochastic block models. In the logarithmic regime (p = 9 ln(n)/n, q = 2 ln(n)/n) the paper reads 1D-SNR as "relatively steady across different n" over n = 100 to 1000. Does it stay steady when n spans 100 to 3200, or does it rise with mean degree?
